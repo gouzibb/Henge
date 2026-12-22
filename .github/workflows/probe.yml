@@ -6,7 +6,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: uname -a
-  probe-macos:
+  probe-xcode27:
     runs-on: xcode-27
+    steps:
+      - run: uname -a; sw_vers; xcodebuild -version
+  probe-macos26:
+    runs-on: macos-26
+    steps:
+      - run: uname -a; sw_vers; xcodebuild -version
+  probe-macos15:
+    runs-on: macos-15
     steps:
       - run: uname -a; sw_vers; xcodebuild -version
